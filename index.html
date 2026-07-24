@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Vencimiento Declaración de Renta 2026</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        h2 { color: #2c3e50; margin-bottom: 10px; }
+        p { color: #7f8c8d; font-size: 14px; }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        button:hover { background-color: #219653; }
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+            font-weight: bold;
+        }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .footer { font-size: 11px; color: #95a5a6; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>C&J SERVICIOS CONTABLES Y ADMINISTRATIVOS</h2>
+	<h2>Calendario Tributario 2026</h2>
+    <p>Ingresa tu número de cédula para conocer la fecha límite de tu declaración de renta (Personas Naturales).</p>
+    
+    <input type="text" id="cedula" placeholder="Ej: 102345678" autocomplete="off">
+    <button onclick="consultarFecha()">Consultar Fecha</button>
+    
+    <div id="resultado" class="result"></div>
+    
+    <p class="footer">Nota: Esta herramienta no guarda tus datos. Consulta informativa basada en el calendario oficial de la DIAN. En C&J te elaboramos la declaracion de renta. informacion por Whatsapp. </p>
+</div>
+
+<script>
+function consultarFecha() {
+    const inputCedula = document.getElementById('cedula').value;
+    const divResultado = document.getElementById('resultado');
+    
+    // Limpiar caracteres no numéricos (puntos, comas, guiones)
+    const cedulaLimpia = inputCedula.replace(/\D/g, '');
+    
+    if (cedulaLimpia.length < 2) {
+        divResultado.className = "result error";
+        divResultado.innerText = "Por favor ingresa un número de cédula válido.";
+        divResultado.style.display = "block";
+        return;
+    }
+    
+    // Obtener los dos últimos dígitos
+    const ultimosDos = parseInt(cedulaLimpia.slice(-2));
+    let fechaVencimiento = "";
+
+    // Mapeo del calendario tributario oficial DIAN 2026
+    if (ultimosDos === 1 || ultimosDos === 2) fechaVencimiento = "12 de Agosto de 2026";
+    else if (ultimosDos === 3 || ultimosDos === 4) fechaVencimiento = "13 de Agosto de 2026";
+    else if (ultimosDos === 5 || ultimosDos === 6) fechaVencimiento = "14 de Agosto de 2026";
+    else if (ultimosDos === 7 || ultimosDos === 8) fechaVencimiento = "18 de Agosto de 2026";
+    else if (ultimosDos === 9 || ultimosDos === 10) fechaVencimiento = "19 de Agosto de 2026";
+    else if (ultimosDos === 11 || ultimosDos === 12) fechaVencimiento = "20 de Agosto de 2026";
+    else if (ultimosDos === 13 || ultimosDos === 14) fechaVencimiento = "21 de Agosto de 2026";
+    else if (ultimosDos === 15 || ultimosDos === 16) fechaVencimiento = "24 de Agosto de 2026";
+    else if (ultimosDos === 17 || ultimosDos === 18) fechaVencimiento = "25 de Agosto de 2026";
+    else if (ultimosDos === 19 || ultimosDos === 20) fechaVencimiento = "26 de Agosto de 2026";
+    else if (ultimosDos === 21 || ultimosDos === 22) fechaVencimiento = "27 de Agosto de 2026";
+    else if (ultimosDos === 23 || ultimosDos === 24) fechaVencimiento = "28 de Agosto de 2026";
+    else if (ultimosDos === 25 || ultimosDos === 26) fechaVencimiento = "31 de Agosto de 2026";
+    else if (ultimosDos === 27 || ultimosDos === 28) fechaVencimiento = "1 de Septiembre de 2026";
+    else if (ultimosDos === 29 || ultimosDos === 30) fechaVencimiento = "2 de Septiembre de 2026";
+    else if (ultimosDos === 31 || ultimosDos === 32) fechaVencimiento = "3 de Septiembre de 2026";
+    else if (ultimosDos === 33 || ultimosDos === 34) fechaVencimiento = "4 de Septiembre de 2026";
+    else if (ultimosDos === 35 || ultimosDos === 36) fechaVencimiento = "7 de Septiembre de 2026";
+    else if (ultimosDos === 37 || ultimosDos === 38) fechaVencimiento = "8 de Septiembre de 2026";
+    else if (ultimosDos === 39 || ultimosDos === 40) fechaVencimiento = "9 de Septiembre de 2026";
+    else if (ultimosDos === 41 || ultimosDos === 42) fechaVencimiento = "10 de Septiembre de 2026";
+    else if (ultimosDos === 43 || ultimosDos === 44) fechaVencimiento = "11 de Septiembre de 2026";
+    else if (ultimosDos === 45 || ultimosDos === 46) fechaVencimiento = "14 de Septiembre de 2026";
+    else if (ultimosDos === 47 || ultimosDos === 48) fechaVencimiento = "15 de Septiembre de 2026";
+    else if (ultimosDos === 49 || ultimosDos === 50) fechaVencimiento = "16 de Septiembre de 2026";
+    else if (ultimosDos === 51 || ultimosDos === 52) fechaVencimiento = "17 de Septiembre de 2026";
+    else if (ultimosDos === 53 || ultimosDos === 54) fechaVencimiento = "18 de Septiembre de 2026";
+    else if (ultimosDos === 55 || ultimosDos === 56) fechaVencimiento = "21 de Septiembre de 2026";
+    else if (ultimosDos === 57 || ultimosDos === 58) fechaVencimiento = "22 de Septiembre de 2026";
+    else if (ultimosDos === 59 || ultimosDos === 60) fechaVencimiento = "23 de Septiembre de 2026";
+    else if (ultimosDos === 61 || ultimosDos === 62) fechaVencimiento = "24 de Septiembre de 2026";
+    else if (ultimosDos === 63 || ultimosDos === 64) fechaVencimiento = "25 de Septiembre de 2026";
+    else if (ultimosDos === 65 || ultimosDos === 66) fechaVencimiento = "28 de Septiembre de 2026";
+    else if (ultimosDos === 67 || ultimosDos === 68) fechaVencimiento = "29 de Septiembre de 2026";
+    else if (ultimosDos === 69 || ultimosDos === 70) fechaVencimiento = "30 de Septiembre de 2026";
+    else if (ultimosDos === 71 || ultimosDos === 72) fechaVencimiento = "1 de Octubre de 2026";
+    else if (ultimosDos === 73 || ultimosDos === 74) fechaVencimiento = "2 de Octubre de 2026";
+    else if (ultimosDos === 75 || ultimosDos === 76) fechaVencimiento = "5 de Octubre de 2026";
+    else if (ultimosDos === 77 || ultimosDos === 78) fechaVencimiento = "6 de Octubre de 2026";
+    else if (ultimosDos === 79 || ultimosDos === 80) fechaVencimiento = "7 de Octubre de 2026";
+    else if (ultimosDos === 81 || ultimosDos === 82) fechaVencimiento = "8 de Octubre de 2026";
+    else if (ultimosDos === 83 || ultimosDos === 84) fechaVencimiento = "9 de Octubre de 2026";
+    else if (ultimosDos === 85 || ultimosDos === 86) fechaVencimiento = "13 de Octubre de 2026";
+    else if (ultimosDos === 87 || ultimosDos === 88) fechaVencimiento = "14 de Octubre de 2026";
+    else if (ultimosDos === 89 || ultimosDos === 90) fechaVencimiento = "15 de Octubre de 2026";
+    else if (ultimosDos === 91 || ultimosDos === 92) fechaVencimiento = "16 de Octubre de 2026";
+    else if (ultimosDos === 93 || ultimosDos === 94) fechaVencimiento = "20 de Octubre de 2026";
+    else if (ultimosDos === 95 || ultimosDos === 96) fechaVencimiento = "21 de Octubre de 2026";
+    else if (ultimosDos === 97 || ultimosDos === 98) fechaVencimiento = "22 de Octubre de 2026";
+    else if (ultimosDos === 99 || ultimosDos === 0) fechaVencimiento = "26 de Octubre de 2026";
+
+    // Mostrar el resultado en pantalla
+    divResultado.className = "result success";
+    divResultado.innerHTML = `Tu cédula termina en: <strong>${String(ultimosDos).padStart(2, '0')}</strong><br>Fecha límite de pago: <br><span style="font-size: 18px; color: #27ae60;">${fechaVencimiento}</span>`;
+    divResultado.style.display = "block";
+}
+</script>
+
+</body>
+</html>
